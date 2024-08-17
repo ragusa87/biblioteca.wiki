@@ -1,6 +1,4 @@
-Aim of this repo is to upstream developments for https://github.com/biblioverse/biblioteca
-
-I am use to force push on the `main` branch
+Aim of this repo is to upstream developments for https://github.com/biblioverse/biblioteca especially regarding Kobo Sync.
 
 
 # Kobo Sync process
@@ -15,7 +13,7 @@ I am use to force push on the `main` branch
 9. Get the whishlist  (not implemented)
 10. Get some prices (not implemented)
 11. Get reading recommendations (not implemented)
-12. POST <code>v1/analytics/event</code> Post analytics events
+12. POST <code>v1/analytics/event</code> Post analytics events (we implement it to speed the sync process but we do not store any information)
 13. <code>/v1/products/{{uuid}}/nextread</code> Next read (not implemented)
 
 
@@ -39,6 +37,18 @@ The sync endpoint returns a JSON with the following keys:
 * `NewEntitlement` New book, are added since last sync
 * `ChangedEntitlement` Book modified since last sync
 * `NewTag` New tags since last sync
-* `ChangedTag` Tags changed since last sync
+* `ChangedTag` Tags changed since last sync (We do consider that every tags are representing shelves in the current implementation)
 
-We do consider that every tags are shelfs.
+
+Each time that you sync a book with your Kobo an entity of type `KoboSyncedBook` is created, so we can know if the book is considered as new or already synced.
+
+You can reset the list of synced books, by setting the attribute `force=1` while editing your `KoboDevice` entity in the admin.
+
+
+# Proxing request to the official store
+
+Due to the fact that your Kobo sync with this project, you can not retrieve books stored on the official store.
+We do have a Work-In-Progress to "Proxy" each request to the official store. But it's not finished at the moment.
+Some calls are already proxied, other not. See `$this->koboStoreProxy->proxyOrRedirect($request)` calls to more details.
+
+
