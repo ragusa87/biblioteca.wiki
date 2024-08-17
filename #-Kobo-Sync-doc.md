@@ -49,6 +49,6 @@ You can reset the list of synced books, by setting the attribute `force=1` while
 
 Due to the fact that your Kobo sync with this project, you can not retrieve books stored on the official store.
 We do have a Work-In-Progress to "Proxy" each request to the official store. But it's not finished at the moment.
-Some calls are already proxied, other not. See `$this->koboStoreProxy->proxyOrRedirect($request)` calls to more details.
+Some calls are already proxied, other not. See usage of `KoboStoreProxy` for more details.
 
 
