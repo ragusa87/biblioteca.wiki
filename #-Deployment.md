@@ -16,12 +16,12 @@ if [[ "$STEP" = "fast" ]]; then
  exit
 fi
 
-docker compose run  biblioteca composer install
-docker compose run  biblioteca bin/console doctrine:migration:migrate -n
-docker compose run  biblioteca npm install
-docker compose run  biblioteca npm run build
-docker compose run  biblioteca bin/console typesense:create
-docker compose run  biblioteca bin/console typesense:import
+docker compose run --rm biblioteca composer install
+docker compose run --rm biblioteca bin/console doctrine:migration:migrate -n
+docker compose run --rm biblioteca npm install
+docker compose run --rm biblioteca npm run build
+docker compose run --rm biblioteca bin/console typesense:create
+docker compose run --rm biblioteca bin/console typesense:import
 docker compose up -d --force-recreate --remove-orphans
 
 ```
